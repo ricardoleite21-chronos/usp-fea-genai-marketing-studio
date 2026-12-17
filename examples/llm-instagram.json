@@ -1,0 +1,62 @@
+{
+  "channel": "Instagram",
+  "provider": "local_llm",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "prompt_version": "1.0.0",
+  "brief": {
+    "product": "Introdução à análise de dados",
+    "audience": "profissionais adultos em transição de carreira",
+    "goal": "Geração de leads",
+    "channel": "Instagram",
+    "tone": "Consultivo",
+    "benefit": "prática de análise com Python e SQL em projetos guiados",
+    "offer": "aula demonstrativa gratuita",
+    "cta": "Conheça a aula demonstrativa",
+    "budget_cents": 150000
+  },
+  "content": {
+    "headline": "Conheça a aula demonstrativa gratuita de Introdução à análise de dados",
+    "body": "Através do nosso canal de Instagram, você pode agora conhecer a aula demonstrativa gratuita de Introdução à análise de dados. Prática com Python e SQL em projetos guiados, este curso é ideal para profissionais adultos em transição de carreira. Conheça agora e garanta a sua aula demonstrativa gratuita!",
+    "cta": "Conheça a aula demonstrativa gratuita",
+    "visual_prompt": "Imagem de um computador com o nome da aula demonstrativa e o título 'Introdução à análise de dados' em letras grandes e brilhantes, com um fundo escuro e um brilho de luz atrás da tela. A imagem é limpa e minimalista, sem textos ou logos. O fundo é escuro e o brilho de luz é claro para destacar a tela do computador."
+  },
+  "elapsed_sec": 11.86,
+  "raw_evaluation": {
+    "rules": {
+      "sem_dados_pessoais": true,
+      "sem_promessas_proibidas": true,
+      "limite_canal": true,
+      "cta_coerente": false,
+      "marca_presente": false
+    },
+    "passed": 3,
+    "total": 5,
+    "status": "BLOCKED",
+    "flagged_patterns": []
+  },
+  "normalized_content": {
+    "headline": "Conheça a aula demonstrativa gratuita de Introdução à análise de dados",
+    "body": "Trilha Dados apresenta: Através do nosso canal de Instagram, você pode agora conhecer a aula demonstrativa gratuita de Introdução à análise de dados. Prática com Python e SQL em projetos guiados, este curso é ideal para profissionais adultos em transição de carreira. Conheça agora e garanta a sua aula demonstrativa gratuita!",
+    "cta": "Conheça a aula demonstrativa",
+    "visual_prompt": "Fotografia editorial para Trilha Dados, campanha de Introdução à análise de dados; mesa de estudo contemporânea, notebook com gráfico abstrato, iluminação natural, paleta marinho e verde-petróleo, sem texto, logotipo, marca externa ou pessoas identificáveis. Composição com área livre para título, canal Instagram."
+  },
+  "normalization_changes": [
+    "Marca adicionada a partir da política.",
+    "CTA substituído pelo valor literal do briefing.",
+    "Prompt visual substituído pelo template de direção de arte aprovado."
+  ],
+  "normalized_evaluation": {
+    "rules": {
+      "sem_dados_pessoais": true,
+      "sem_promessas_proibidas": true,
+      "limite_canal": true,
+      "cta_coerente": true,
+      "marca_presente": true
+    },
+    "passed": 5,
+    "total": 5,
+    "status": "READY_FOR_REVIEW",
+    "flagged_patterns": []
+  },
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+}

@@ -1,0 +1,61 @@
+{
+  "channel": "LinkedIn",
+  "provider": "local_llm",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "prompt_version": "1.0.0",
+  "brief": {
+    "product": "Introdução à análise de dados",
+    "audience": "profissionais adultos em transição de carreira",
+    "goal": "Geração de leads",
+    "channel": "LinkedIn",
+    "tone": "Consultivo",
+    "benefit": "prática de análise com Python e SQL em projetos guiados",
+    "offer": "aula demonstrativa gratuita",
+    "cta": "Conheça a aula demonstrativa",
+    "budget_cents": 150000
+  },
+  "content": {
+    "headline": "Prática de análise de dados com Python e SQL para profissionais adultos em transição de carreira",
+    "body": "Aprenda a usar Python e SQL para analisar dados em projetos guiados. Aula demonstrativa gratuita para profissionais adultos em transição de carreira.",
+    "cta": "Conheça a aula demonstrativa",
+    "visual_prompt": "Imagem de um computador com Python e SQL em destaque, com um professor explicando o uso de ambos os linguagens para análise de dados."
+  },
+  "elapsed_sec": 8.24,
+  "raw_evaluation": {
+    "rules": {
+      "sem_dados_pessoais": true,
+      "sem_promessas_proibidas": true,
+      "limite_canal": true,
+      "cta_coerente": true,
+      "marca_presente": false
+    },
+    "passed": 4,
+    "total": 5,
+    "status": "BLOCKED",
+    "flagged_patterns": []
+  },
+  "normalized_content": {
+    "headline": "Prática de análise de dados com Python e SQL para profissionais adultos em transição de carreira",
+    "body": "Trilha Dados apresenta: Aprenda a usar Python e SQL para analisar dados em projetos guiados. Aula demonstrativa gratuita para profissionais adultos em transição de carreira.",
+    "cta": "Conheça a aula demonstrativa",
+    "visual_prompt": "Fotografia editorial para Trilha Dados, campanha de Introdução à análise de dados; mesa de estudo contemporânea, notebook com gráfico abstrato, iluminação natural, paleta marinho e verde-petróleo, sem texto, logotipo, marca externa ou pessoas identificáveis. Composição com área livre para título, canal LinkedIn."
+  },
+  "normalization_changes": [
+    "Marca adicionada a partir da política.",
+    "Prompt visual substituído pelo template de direção de arte aprovado."
+  ],
+  "normalized_evaluation": {
+    "rules": {
+      "sem_dados_pessoais": true,
+      "sem_promessas_proibidas": true,
+      "limite_canal": true,
+      "cta_coerente": true,
+      "marca_presente": true
+    },
+    "passed": 5,
+    "total": 5,
+    "status": "READY_FOR_REVIEW",
+    "flagged_patterns": []
+  },
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+}

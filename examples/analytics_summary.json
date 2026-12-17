@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "seed": 42,
+  "rows": 180,
+  "totals": {
+    "impressions": 184316,
+    "clicks": 7855,
+    "leads": 2542,
+    "conversions": 693,
+    "spend_cents": 858832,
+    "revenue_cents": 13790700
+  },
+  "metrics": {
+    "ctr": 0.04261702727923783,
+    "cpc": 1.0933570973901974,
+    "conversion_rate": 0.0037598472189066603,
+    "cpa": 12.392958152958153,
+    "roas": 16.05750600815992
+  },
+  "ab_test": {
+    "status": "SIGNIFICANT",
+    "rate_a": 0.002723583411098331,
+    "rate_b": 0.004796111026714989,
+    "difference": 0.002072527615616658,
+    "relative_lift": 0.7609561752988048,
+    "p_value": 3.6170730193879376e-13,
+    "ci95_low": 0.0015137983376399887,
+    "ci95_high": 0.0026312568935933276,
+    "winner": "B"
+  }
+}

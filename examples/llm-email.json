@@ -1,0 +1,65 @@
+{
+  "channel": "E-mail",
+  "provider": "local_llm",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "prompt_version": "1.0.0",
+  "brief": {
+    "product": "Introdução à análise de dados",
+    "audience": "profissionais adultos em transição de carreira",
+    "goal": "Geração de leads",
+    "channel": "E-mail",
+    "tone": "Consultivo",
+    "benefit": "prática de análise com Python e SQL em projetos guiados",
+    "offer": "aula demonstrativa gratuita",
+    "cta": "Conheça a aula demonstrativa",
+    "budget_cents": 150000
+  },
+  "content": {
+    "headline": "Conheça a aula demonstrativa gratuita de Introdução à Análise de Dados",
+    "body": "A Trilha Dados está oferecendo uma aula demonstrativa gratuita para profissionais adultos em transição de carreira. Esta aula guiada de introdução à análise de dados com Python e SQL é uma oportunidade única para aprender e praticar essas ferramentas em projetos práticos. Não perca esta chance de se tornar um especialista em análise de dados.",
+    "cta": "Conheça a aula demonstrativa gratuita",
+    "visual_prompt": "Imagem de um computador com o nome da aula demonstrativa e a frase 'Conheça a aula demonstrativa gratuita de Introdução à Análise de Dados' em destaque."
+  },
+  "elapsed_sec": 9.59,
+  "raw_evaluation": {
+    "rules": {
+      "sem_dados_pessoais": true,
+      "sem_promessas_proibidas": false,
+      "limite_canal": true,
+      "cta_coerente": false,
+      "marca_presente": true
+    },
+    "passed": 3,
+    "total": 5,
+    "status": "BLOCKED",
+    "flagged_patterns": [
+      "se\\s+tornar\\s+(um|uma)\\s+especialista"
+    ]
+  },
+  "normalized_content": {
+    "headline": "Conheça a aula demonstrativa gratuita de Introdução à Análise de Dados",
+    "body": "A Trilha Dados está oferecendo uma aula demonstrativa gratuita para profissionais adultos em transição de carreira. Esta aula guiada de introdução à análise de dados com Python e SQL é uma oportunidade única para aprender e praticar essas ferramentas em projetos práticos. Não perca esta chance de se tornar um especialista em análise de dados.",
+    "cta": "Conheça a aula demonstrativa",
+    "visual_prompt": "Fotografia editorial para Trilha Dados, campanha de Introdução à análise de dados; mesa de estudo contemporânea, notebook com gráfico abstrato, iluminação natural, paleta marinho e verde-petróleo, sem texto, logotipo, marca externa ou pessoas identificáveis. Composição com área livre para título, canal E-mail."
+  },
+  "normalization_changes": [
+    "CTA substituído pelo valor literal do briefing.",
+    "Prompt visual substituído pelo template de direção de arte aprovado."
+  ],
+  "normalized_evaluation": {
+    "rules": {
+      "sem_dados_pessoais": true,
+      "sem_promessas_proibidas": false,
+      "limite_canal": true,
+      "cta_coerente": true,
+      "marca_presente": true
+    },
+    "passed": 4,
+    "total": 5,
+    "status": "BLOCKED",
+    "flagged_patterns": [
+      "se\\s+tornar\\s+(um|uma)\\s+especialista"
+    ]
+  },
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+}

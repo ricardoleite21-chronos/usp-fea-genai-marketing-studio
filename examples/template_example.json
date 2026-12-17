@@ -1,0 +1,34 @@
+{
+  "provider": "template",
+  "model": "deterministic-v1",
+  "brief": {
+    "product": "Introdução à análise de dados",
+    "audience": "profissionais adultos em transição de carreira",
+    "goal": "Geração de leads",
+    "channel": "LinkedIn",
+    "tone": "Consultivo",
+    "benefit": "prática de análise com Python e SQL em projetos guiados",
+    "offer": "aula demonstrativa gratuita",
+    "cta": "Conheça a aula demonstrativa",
+    "budget_cents": 150000
+  },
+  "content": {
+    "headline": "Introdução à análise de dados: transforme conhecimento em prática",
+    "body": "Desenvolva competências aplicáveis ao trabalho. A Trilha Dados apresenta Introdução à análise de dados, com foco em prática de análise com Python e SQL em projetos guiados, para profissionais adultos em transição de carreira. Experimente: aula demonstrativa gratuita.",
+    "cta": "Conheça a aula demonstrativa",
+    "visual_prompt": "Fotografia editorial para Trilha Dados, campanha de Introdução à análise de dados; mesa de estudo contemporânea, notebook com gráfico abstrato, iluminação natural, paleta marinho e verde-petróleo, sem texto, logotipo, marca externa ou pessoas identificáveis. Composição com área livre para título, canal LinkedIn."
+  },
+  "evaluation": {
+    "rules": {
+      "sem_dados_pessoais": true,
+      "sem_promessas_proibidas": true,
+      "limite_canal": true,
+      "cta_coerente": true,
+      "marca_presente": true
+    },
+    "passed": 5,
+    "total": 5,
+    "status": "READY_FOR_REVIEW",
+    "flagged_patterns": []
+  }
+}

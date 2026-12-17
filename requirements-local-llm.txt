@@ -1,0 +1,2 @@
+# CPU wheels: see docs/local-llm.md.
+llama-cpp-python>=0.3.6,<0.4

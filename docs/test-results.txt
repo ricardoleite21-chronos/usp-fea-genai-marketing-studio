@@ -1,0 +1,37 @@
+Command: python -m unittest discover -s tests -v
+Environment: Linux x86_64 / Python 3.12.16
+
+test_ab_clear_effect (test_core.AnalyticsTests.test_ab_clear_effect) ... ok
+test_ab_equal (test_core.AnalyticsTests.test_ab_equal) ... ok
+test_ab_insufficient (test_core.AnalyticsTests.test_ab_insufficient) ... ok
+test_balanced_assignment (test_core.AnalyticsTests.test_balanced_assignment) ... ok
+test_constraints (test_core.AnalyticsTests.test_constraints) ... ok
+test_count (test_core.AnalyticsTests.test_count) ... ok
+test_mart_reconciliation (test_core.AnalyticsTests.test_mart_reconciliation) ... ok
+test_reproducibility (test_core.AnalyticsTests.test_reproducibility) ... ok
+test_sql_constraints (test_core.AnalyticsTests.test_sql_constraints) ... ok
+test_zero_denominator (test_core.AnalyticsTests.test_zero_denominator) ... ok
+test_claim_blocked (test_core.DomainTests.test_claim_blocked) ... ok
+test_default_screen (test_core.DomainTests.test_default_screen) ... ok
+test_empty_brief (test_core.DomainTests.test_empty_brief) ... ok
+test_invalid_budget (test_core.DomainTests.test_invalid_budget) ... ok
+test_invalid_channel (test_core.DomainTests.test_invalid_channel) ... ok
+test_normalization_does_not_clear_claims (test_core.DomainTests.test_normalization_does_not_clear_claims) ... ok
+test_normalization_preserves_raw (test_core.DomainTests.test_normalization_preserves_raw) ... ok
+test_pii_brief (test_core.DomainTests.test_pii_brief) ... ok
+test_pii_content (test_core.DomainTests.test_pii_content) ... ok
+test_prompt_contains_brief (test_core.DomainTests.test_prompt_contains_brief) ... ok
+test_wrong_cta (test_core.DomainTests.test_wrong_cta) ... ok
+test_approval_after_rejection_forbidden (test_core.RepositoryTests.test_approval_after_rejection_forbidden) ... ok
+test_approval_audit (test_core.RepositoryTests.test_approval_audit) ... ok
+test_block_cannot_approve (test_core.RepositoryTests.test_block_cannot_approve) ... ok
+test_persistence (test_core.RepositoryTests.test_persistence) ... ok
+test_png_approved (test_core.RepositoryTests.test_png_approved) ... ok
+test_png_gate (test_core.RepositoryTests.test_png_gate) ... ok
+test_rationale_required (test_core.RepositoryTests.test_rationale_required) ... ok
+test_dashboard_and_review_flow (test_ui.UITests.test_dashboard_and_review_flow) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 1.775s
+
+OK

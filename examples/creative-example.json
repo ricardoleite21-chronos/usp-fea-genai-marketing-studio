@@ -1,0 +1,49 @@
+{
+  "id": "22d46d49b4944bd59b85de9c8a5a7d33",
+  "created_at": "2026-12-17 20:04:45",
+  "provider": "local_llm",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "prompt_version": "1.0.0",
+  "status": "APPROVED",
+  "brief": {
+    "product": "Introdução à análise de dados",
+    "audience": "profissionais adultos em transição de carreira",
+    "goal": "Geração de leads",
+    "channel": "LinkedIn",
+    "tone": "Consultivo",
+    "benefit": "prática de análise com Python e SQL em projetos guiados",
+    "offer": "aula demonstrativa gratuita",
+    "cta": "Conheça a aula demonstrativa",
+    "budget_cents": 150000
+  },
+  "content": {
+    "headline": "Prática de análise de dados com Python e SQL para profissionais adultos em transição de carreira",
+    "body": "Trilha Dados apresenta: Aprenda a usar Python e SQL para analisar dados em projetos guiados. Aula demonstrativa gratuita para profissionais adultos em transição de carreira.",
+    "cta": "Conheça a aula demonstrativa",
+    "visual_prompt": "Fotografia editorial para Trilha Dados, campanha de Introdução à análise de dados; mesa de estudo contemporânea, notebook com gráfico abstrato, iluminação natural, paleta marinho e verde-petróleo, sem texto, logotipo, marca externa ou pessoas identificáveis. Composição com área livre para título, canal LinkedIn."
+  },
+  "policy": {
+    "rules": {
+      "sem_dados_pessoais": true,
+      "sem_promessas_proibidas": true,
+      "limite_canal": true,
+      "cta_coerente": true,
+      "marca_presente": true
+    },
+    "passed": 5,
+    "total": 5,
+    "status": "READY_FOR_REVIEW",
+    "flagged_patterns": []
+  },
+  "raw_content": {
+    "headline": "Prática de análise de dados com Python e SQL para profissionais adultos em transição de carreira",
+    "body": "Aprenda a usar Python e SQL para analisar dados em projetos guiados. Aula demonstrativa gratuita para profissionais adultos em transição de carreira.",
+    "cta": "Conheça a aula demonstrativa",
+    "visual_prompt": "Imagem de um computador com Python e SQL em destaque, com um professor explicando o uso de ambos os linguagens para análise de dados."
+  },
+  "normalization": [
+    "Marca adicionada a partir da política.",
+    "Prompt visual substituído pelo template de direção de arte aprovado."
+  ],
+  "review_context": "Aprovação simulada de teste; não é aprovação de campanha real."
+}
