@@ -32,7 +32,20 @@ jobs:
           python -m coverage run --append --include="$include" -m src.demo --out outputs/ci
           python -m coverage report -m --fail-under=100
           cmp data/campaign_performance_synthetic.csv outputs/ci/data/campaign_performance_synthetic.csv
-          for f in analytics_summary.json channel_summary.csv daily_summary.csv variant_summary.csv template_example.json; do cmp "examples/$f" "outputs/ci/examples/$f"; done
+          for f in channel_summary.csv daily_summary.csv variant_summary.csv template_example.json; do cmp "examples/$f" "outputs/ci/examples/$f"; done
+          # libm erfc may differ by a final ULP across Linux environments.
+          # Every other value remains an exact comparison.
+          python - <<'PYTHON'
+          import json, math
+          from pathlib import Path
+          expected = json.loads(Path("examples/analytics_summary.json").read_text())
+          actual = json.loads(Path("outputs/ci/examples/analytics_summary.json").read_text())
+          a = expected["ab_test"].pop("p_value")
+          b = actual["ab_test"].pop("p_value")
+          assert expected == actual, "Totals, metrics or A/B conclusions changed"
+          assert math.isclose(a, b, rel_tol=1e-14, abs_tol=0.0), (a, b)
+          print("Exact totals and metrics; p-value reconciled within 1e-14 relative tolerance")
+          PYTHON
       - name: Static security and dependency audit
         run: |
           python -m bandit -r src app.py

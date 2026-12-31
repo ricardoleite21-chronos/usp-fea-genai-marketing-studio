@@ -199,7 +199,7 @@ python -m pip install -c constraints-ci.txt -r requirements-dev.txt
 python -m pytest -q -W error tests
 ```
 
-**42 testes aprovados localmente**, com 100% de cobertura de instruções Python (533/533) incluindo regras, SQLite, API, geração, exportação e CLIs. [CI dinâmica](https://github.com/ricardoleite21-chronos/usp-fea-genai-marketing-studio/actions/workflows/quality.yml) exige cobertura integral, reconciliação byte a byte, lint e auditoria de dependências. A inferência real foi revalidada localmente em separado; a automação usa teste do contrato sem pesos.
+**42 testes aprovados localmente**, com 100% de cobertura de instruções Python (533/533) incluindo regras, SQLite, API, geração, exportação e CLIs. [CI dinâmica](https://github.com/ricardoleite21-chronos/usp-fea-genai-marketing-studio/actions/workflows/quality.yml) exige cobertura integral, reconciliação exata de CSVs, totais, métricas e conclusão A/B, lint e auditoria de dependências. O único decimal com tolerância relativa de 10⁻¹⁴ é o p-valor, para acomodar o último dígito de `math.erfc` entre plataformas. A inferência real foi revalidada localmente em separado; a automação usa teste do contrato sem pesos.
 
 [Relatório de validação](docs/quality-assessment.md) · [Log dos testes](docs/test-results.txt) · [Governança e limites](docs/governance.md)
 
