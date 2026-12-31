@@ -1,10 +1,11 @@
 # GenAI Marketing Intelligence Studio | FEA-USP
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-V2-009688?logo=fastapi&logoColor=white)
+[![CI](https://github.com/ricardoleite21-chronos/usp-fea-genai-marketing-studio/actions/workflows/quality.yml/badge.svg)](https://github.com/ricardoleite21-chronos/usp-fea-genai-marketing-studio/actions/workflows/quality.yml)
 ![Qwen](https://img.shields.io/badge/Qwen2.5-Local%20LLM-615CED)
 ![SQLite](https://img.shields.io/badge/SQLite-Auditoria-003B57?logo=sqlite&logoColor=white)
-![Tests](https://img.shields.io/badge/Testes%20locais-29%20aprovados-238636)
+![Tests](https://img.shields.io/badge/Testes-42%20aprovados-238636)
 ![Data](https://img.shields.io/badge/Dados-Sint%C3%A9ticos-64748B)
 ![FEA-USP](https://img.shields.io/badge/FEA--USP-Extens%C3%A3o%20%7C%204h-005A9C)
 [![License](https://img.shields.io/badge/Licen%C3%A7a-MIT-2D6A4F)](LICENSE)
@@ -12,6 +13,12 @@
 Projeto autoral de portfólio que conecta **IA generativa, inteligência de marketing, análise de dados e governança de conteúdo**. Desenvolvido como aplicação complementar independente à formação de extensão universitária *Inteligência Artificial Generativa em Marketing*, da Faculdade de Economia, Administração, Contabilidade e Atuária da Universidade de São Paulo (FEA-USP).
 
 **Autor:** Ricardo Oliveira Junqueira Leite
+
+### V2 segura — 31/12/2026
+
+A aplicação local migrou para FastAPI, com briefing, revisão obrigatória, trilha de auditoria SQLite, indicadores, filtros, gráficos, teste A/B e exportação CSV. A composição gera SVG com texto escapado e fundo original embutido; resvg rasteriza o PNG sem Pillow ou Streamlit. Sem envio de campanhas, sem carregamento de SVG fornecido por usuário. Os exemplos, certificado protegido e imagens anteriores foram preservados.
+
+Revalidação local: 42 testes aprovados, 533/533 instruções Python (100%); CSVs e JSONs sintéticos reproduzidos byte a byte. O mesmo Qwen GGUF foi validado pelo SHA-256 e executado novamente em CPU nos três canais, com dois candidatos aptos à revisão e um bloqueado. Nenhuma campanha publicada, nenhuma comparação de desempenho generalizável. [Evidência da nova inferência](docs/llm-v2-recheck.json). O CI valida o contrato do motor sem baixar o peso de 1,1 GB.
 
 ---
 
@@ -41,7 +48,7 @@ Consulte a [matriz de alinhamento curricular](docs/course-alignment.md). O docum
 - **Briefing:** objetivo, canal, público, produto, tom de voz, benefício, oferta, CTA e orçamento planejado.
 - **Geração:** template editorial offline ou Qwen2.5-1.5B-Instruct quantizado (GGUF), com inferência em CPU sem API.
 - **Governança:** normalização explícita de campos controlados, triagem heurística, registro da saída original e aprovação humana obrigatória.
-- **Criação visual:** composição em Pillow sobre fundo previamente gerado por IA, com exportação PNG e JSON após aprovação.
+- **Criação visual:** composição SVG e rasterização PNG via resvg sobre fundo previamente gerado por IA, com exportação PNG, SVG e JSON após aprovação.
 - **Marketing analytics:** indicadores CTR, CPA, ROAS e conversões, filtros por canal/variante, exportação CSV e consultas SQL.
 - **Experimentação:** teste A/B de duas proporções, intervalo de confiança e lift relativo em dados de simulação.
 - **Rastreabilidade:** persistência SQLite das decisões editoriais e evidências da inferência local.
@@ -60,7 +67,7 @@ flowchart TD
     G -->|Não| H[Bloqueio]
     G -->|Sim| I[Revisão humana]
     I -->|Rejeitar| J[Rejeitada]
-    I -->|Aprovar| K[Exportação PNG e JSON]
+    I -->|Aprovar| K[Exportação PNG, SVG e JSON]
     E --> L[(SQLite)]
     F --> L
     I --> L
@@ -70,17 +77,23 @@ flowchart TD
 
 ## 5. Prévia da aplicação
 
-### Dashboard analítico
+### Dashboard analítico (captura histórica da V1)
 
 ![Dashboard do Marketing Studio com dados sintéticos](docs/assets/dashboard-preview.png)
 
-### Briefing e geração
+### Briefing e geração (captura histórica da V1)
 
 ![Formulário de criação de campanha](docs/assets/campaign-preview.png)
 
-### Peça de exemplo
+### Peça de exemplo (V1 histórica)
 
 ![Peça demonstrativa de marketing educacional](docs/assets/creative-example.png)
+
+A V2 reproduz a peça com um novo renderizador.
+
+![Peça PNG gerada pela V2 após aprovação simulada](docs/assets/creative-v2.png)
+
+[Registro da aprovação simulada](examples/creative-v2.json).
 
 O fundo foi produzido por IA durante o desenvolvimento. A composição e as sobreposições textuais foram realizadas localmente pelo código. O exemplo de aprovação é uma simulação de revisão, não uma publicação publicitária.
 
@@ -107,12 +120,12 @@ source .venv/bin/activate
 Instale as dependências, gere os dados e execute a aplicação:
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -c constraints-ci.txt -r requirements.txt
 python -m src.demo
-python -m streamlit run app.py
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-Acesse o endereço apresentado pelo Streamlit. O modo template já funciona sem internet, chave de API ou pesos de modelo depois que as dependências forem instaladas. O SQLite é criado automaticamente em `storage/`.
+Acesse http://127.0.0.1:8000. O serviço é somente local; não o exponha publicamente sem autenticação e controles adicionais. O modo template já funciona sem internet, chave de API ou pesos de modelo depois que as dependências forem instaladas. O SQLite é criado automaticamente em `storage/`.
 
 Para reproduzir exatamente as versões diretas usadas na avaliação, use `requirements-validated.txt` no lugar de `requirements.txt`.
 
@@ -159,8 +172,7 @@ São 180 registros (30 dias × 3 canais × 2 variantes), gerados com semente fix
 ```text
 .
 ├── .github/workflows/       # CI de testes e reprodução dos dados
-├── .streamlit/              # Tema da interface
-├── app.py                   # Aplicação Streamlit
+├── app.py                   # Aplicação FastAPI V2
 ├── src/
 │   ├── domain.py            # Briefing, conteúdo e regras
 │   ├── generation.py        # Template, LLM e normalização
@@ -183,10 +195,11 @@ São 180 registros (30 dias × 3 canais × 2 variantes), gerados com semente fix
 ## 9. Qualidade e governança
 
 ```bash
-python -m unittest discover -s tests -v
+python -m pip install -c constraints-ci.txt -r requirements-dev.txt
+python -m pytest -q -W error tests
 ```
 
-**29 testes aprovados localmente**, incluindo restrições de dados, reconciliação SQL, regras de conteúdo, rastreabilidade, bloqueio de exportação e fluxo de interface Streamlit. Inferência real também validada separadamente. GitHub Actions está configurado para executar a suíte e verificar a reprodutibilidade dos resultados após o primeiro push; não foi executado remotamente.
+**42 testes aprovados localmente**, com 100% de cobertura de instruções Python (533/533) incluindo regras, SQLite, API, geração, exportação e CLIs. [CI dinâmica](https://github.com/ricardoleite21-chronos/usp-fea-genai-marketing-studio/actions/workflows/quality.yml) exige cobertura integral, reconciliação byte a byte, lint e auditoria de dependências. A inferência real foi revalidada localmente em separado; a automação usa teste do contrato sem pesos.
 
 [Relatório de validação](docs/quality-assessment.md) · [Log dos testes](docs/test-results.txt) · [Governança e limites](docs/governance.md)
 
@@ -197,7 +210,7 @@ O aplicativo é um laboratório local de usuário único. Não é um serviço de
 - [FEA-USP — oferta de 2024 no Apolo](https://uspdigital.usp.br/apolo/apoObterCurso?cod_curso=120400048&cod_edicao=24001&numseqofeedi=1)
 - [Qwen — modelo e pesos GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)
 - [llama-cpp-python](https://github.com/abetlen/llama-cpp-python)
-- [Streamlit](https://streamlit.io/)
+- [FastAPI](https://fastapi.tiangolo.com/) · [resvg](https://github.com/linebender/resvg)
 - [AWS Samples — marketing content with GenAI](https://github.com/aws-samples/sample-marketing-content-with-gen-ai)
 - [AWS Samples — multimodal social media content generator](https://github.com/aws-samples/Build-a-multimodal-social-media-content-generator-using-Amazon-Bedrock)
 - [Google Cloud — generative AI samples](https://github.com/GoogleCloudPlatform/generative-ai)

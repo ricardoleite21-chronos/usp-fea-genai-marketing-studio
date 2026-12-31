@@ -1,0 +1,39 @@
+name: USP FEA Marketing Studio V2 quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: '.'
+      STUDIO_DB_PATH: 'outputs/ci-ui/studio.sqlite'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install audited environment
+        run: |
+          python -m pip install pip==26.3.1 setuptools==84.1.0
+          python -m pip install -c constraints-ci.txt -r requirements-dev.txt
+          python -m pip install --only-binary=:all: --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu -c constraints-ci.txt -r requirements-local-llm.txt
+          python -m pip check
+      - name: API, governance, real PNG, analytics and full Python coverage
+        run: |
+          python -m ruff check src app.py tests
+          python -m ruff format --check src app.py tests
+          include="$PWD/src/*.py,$PWD/app.py"
+          python -m coverage run --include="$include" -m pytest -q -W error tests
+          python -m coverage run --append --include="$include" -m src.demo --out outputs/ci
+          python -m coverage report -m --fail-under=100
+          cmp data/campaign_performance_synthetic.csv outputs/ci/data/campaign_performance_synthetic.csv
+          for f in analytics_summary.json channel_summary.csv daily_summary.csv variant_summary.csv template_example.json; do cmp "examples/$f" "outputs/ci/examples/$f"; done
+      - name: Static security and dependency audit
+        run: |
+          python -m bandit -r src app.py
+          python -m pip_audit --local

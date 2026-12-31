@@ -1,7 +1,9 @@
 """Independent provider interface; local LLM is never silently replaced by templates."""
+
 import json
 import os
 from pathlib import Path
+
 from .domain import BRAND, Brief, Content
 
 PROMPT_VERSION = "1.0.0"
@@ -16,19 +18,24 @@ Prompt visual deve descrever fotografia sem textos/logos, sem pessoas identific�
 
 
 def make_prompt(brief: Brief) -> str:
-    return ("Crie uma peça adequada ao canal e tom. Use somente os fatos abaixo.\n"
-            + json.dumps(brief.as_dict(), ensure_ascii=False, sort_keys=True))
+    return (
+        "Crie uma peça adequada ao canal e tom. Use somente os fatos abaixo.\n"
+        + json.dumps(brief.as_dict(), ensure_ascii=False, sort_keys=True)
+    )
 
 
 def visual_prompt(brief: Brief) -> str:
-    return (f"Fotografia editorial para {BRAND}, campanha de {brief.product}; "
-            "mesa de estudo contemporânea, notebook com gráfico abstrato, iluminação natural, "
-            "paleta marinho e verde-petróleo, sem texto, logotipo, marca externa ou pessoas identificáveis. "
-            f"Composição com área livre para título, canal {brief.channel}.")
+    return (
+        f"Fotografia editorial para {BRAND}, campanha de {brief.product}; "
+        "mesa de estudo contemporânea, notebook com gráfico abstrato, iluminação natural, "
+        "paleta marinho e verde-petróleo, sem texto, logotipo, marca externa ou pessoas identificáveis. "
+        f"Composição com área livre para título, canal {brief.channel}."
+    )
 
 
 class TemplateProvider:
     """Reproducible editorial template; intentionally not called AI inference."""
+
     name = "template"
     model = "deterministic-v1"
 
@@ -43,9 +50,11 @@ class TemplateProvider:
             "Instagram": "Aprender com prática faz a diferença.",
             "E-mail": "Olá! Temos um convite para seu desenvolvimento.",
         }
-        s = (f"{intro[brief.channel]} A Trilha Dados apresenta {brief.product}, "
-             f"com foco em {brief.benefit}, para {brief.audience}. "
-             f"Experimente: {brief.offer}.")
+        s = (
+            f"{intro[brief.channel]} A Trilha Dados apresenta {brief.product}, "
+            f"com foco em {brief.benefit}, para {brief.audience}. "
+            f"Experimente: {brief.offer}."
+        )
         return Content(titles[brief.tone][:120], s, brief.cta, visual_prompt(brief))
 
 
@@ -53,23 +62,42 @@ class LocalLLMProvider:
     name = "local_llm"
 
     def __init__(self, model_path: str):
-        from llama_cpp import Llama
         p = Path(model_path)
         if not p.is_file():
-            raise FileNotFoundError("Modelo GGUF não localizado; consulte docs/local-llm.md.")
+            raise FileNotFoundError(
+                "Modelo GGUF não localizado; consulte docs/local-llm.md."
+            )
+        from llama_cpp import Llama
+
         self.model = p.name
-        self.llm = Llama(model_path=str(p), n_ctx=2048, n_threads=min(4, os.cpu_count() or 2),
-                         seed=42, verbose=False, n_gpu_layers=0)
+        self.llm = Llama(
+            model_path=str(p),
+            n_ctx=2048,
+            n_threads=min(4, os.cpu_count() or 2),
+            seed=42,
+            verbose=False,
+            n_gpu_layers=0,
+        )
 
     def generate(self, brief: Brief) -> Content:
-        schema = {"type": "object", "properties": {
-            key: {"type": "string"} for key in ("headline", "body", "cta", "visual_prompt")
-        }, "required": ["headline", "body", "cta", "visual_prompt"], "additionalProperties": False}
+        schema = {
+            "type": "object",
+            "properties": {
+                key: {"type": "string"}
+                for key in ("headline", "body", "cta", "visual_prompt")
+            },
+            "required": ["headline", "body", "cta", "visual_prompt"],
+            "additionalProperties": False,
+        }
         result = self.llm.create_chat_completion(
-            messages=[{"role": "system", "content": SYSTEM},
-                      {"role": "user", "content": make_prompt(brief)}],
+            messages=[
+                {"role": "system", "content": SYSTEM},
+                {"role": "user", "content": make_prompt(brief)},
+            ],
             response_format={"type": "json_object", "schema": schema},
-            temperature=0.2, max_tokens=500)
+            temperature=0.2,
+            max_tokens=500,
+        )
         message = result["choices"][0]["message"]["content"]
         return Content(**json.loads(message))
 
@@ -84,5 +112,7 @@ def normalize_for_review(brief: Brief, raw: Content):
     if raw.cta != brief.cta:
         changes.append("CTA substituído pelo valor literal do briefing.")
     if raw.visual_prompt != visual_prompt(brief):
-        changes.append("Prompt visual substituído pelo template de direção de arte aprovado.")
+        changes.append(
+            "Prompt visual substituído pelo template de direção de arte aprovado."
+        )
     return Content(raw.headline, body, brief.cta, visual_prompt(brief)), changes

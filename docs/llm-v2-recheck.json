@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-31",
+  "model": "Qwen2.5-1.5B-Instruct GGUF Q4_K_M",
+  "engine": "llama-cpp-python 0.3.38 CPU",
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "actual_local_inference": true,
+  "samples": [
+    {
+      "channel": "E-mail",
+      "raw": "BLOCKED",
+      "normalized": "BLOCKED",
+      "elapsed_sec": 15.9,
+      "changes": [
+        "CTA substituído pelo valor literal do briefing.",
+        "Prompt visual substituído pelo template de direção de arte aprovado."
+      ]
+    },
+    {
+      "channel": "Instagram",
+      "raw": "BLOCKED",
+      "normalized": "READY_FOR_REVIEW",
+      "elapsed_sec": 16.04,
+      "changes": [
+        "Marca adicionada a partir da política.",
+        "CTA substituído pelo valor literal do briefing.",
+        "Prompt visual substituído pelo template de direção de arte aprovado."
+      ]
+    },
+    {
+      "channel": "LinkedIn",
+      "raw": "BLOCKED",
+      "normalized": "READY_FOR_REVIEW",
+      "elapsed_sec": 10.63,
+      "changes": [
+        "Marca adicionada a partir da política.",
+        "Prompt visual substituído pelo template de direção de arte aprovado."
+      ]
+    }
+  ],
+  "published_campaigns": 0,
+  "note": "Nova execução local, três amostras fictícias; não é benchmark. CI testa contrato do motor sem distribuir weights."
+}

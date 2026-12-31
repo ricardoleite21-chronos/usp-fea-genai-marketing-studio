@@ -11,8 +11,8 @@ memória livre para a execução (o consumo varia com contexto e plataforma).
 ## Instalação
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install -r requirements-local-llm.txt --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+python -m pip install -c constraints-ci.txt -r requirements.txt
+python -m pip install --only-binary=:all: -c constraints-ci.txt -r requirements-local-llm.txt --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 ```
 
 Para sistemas sem wheel compatível pode ser necessário compilar o pacote;
@@ -33,7 +33,7 @@ Se o arquivo estiver em outro local, configure STUDIO_MODEL_PATH. No PowerShell:
 
 ```bash
 python -m src.validate_llm --model models/qwen2.5-1.5b-instruct-q4_k_m.gguf
-streamlit run app.py
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
 Em Criar campanha, escolha LLM local (GGUF). Saída bruta, normalização
@@ -51,3 +51,5 @@ em marketing e a triagem não mede veracidade ou segurança integral.
 
 Os resultados podem variar com versão do motor, ambiente e amostragem;
 não se exige reprodução bit a bit de uma resposta gerativa.
+
+**V2 (31/12/2026):** mesma revisão de pesos e três inferências CPU novamente executadas. Consulte [a revalidação](llm-v2-recheck.json). O workflow executa testes de contrato sem o peso; nenhum conteúdo é enviado a API externa.
